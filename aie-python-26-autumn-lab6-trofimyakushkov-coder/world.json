@@ -1,0 +1,17 @@
+{
+  "players": [
+    {"id": 1, "nick": "Newbie", "gold": 0},
+    {"id": 3, "nick": "Lina", "gold": 120},
+    {"id": 7, "nick": "Ada", "gold": 40},
+    {"id": 11, "nick": "Marat", "gold": 75},
+    {"id": 20, "nick": "Sir Lancelot", "gold": 300}
+  ],
+  "quests": [
+    {"id": 2, "title": "Травы для лекаря", "event": "herb", "need": 5, "reward": 40, "requires": []},
+    {"id": 4, "title": "Крысы в подвале", "event": "rat", "need": 8, "reward": 30, "requires": []},
+    {"id": 7, "title": "Ярмарка", "event": "fair", "need": 1, "reward": 45, "requires": []},
+    {"id": 9, "title": "Шкуры для кожевника", "event": "wolf", "need": 3, "reward": 50, "requires": []},
+    {"id": 12, "title": "Волки у мельницы", "event": "wolf", "need": 10, "reward": 100, "requires": []},
+    {"id": 15, "title": "Логово", "event": "boss", "need": 1, "reward": 300, "requires": [2, 12]}
+  ]
+}

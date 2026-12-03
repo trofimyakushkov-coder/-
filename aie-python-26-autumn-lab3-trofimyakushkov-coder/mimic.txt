@@ -1,0 +1,77 @@
+Строки считаются в craft.py, пересобранном через ast.unparse без докстрингов.
+
+  1  убит              строка 5: «if recipe_name not in RECIPES:» заменено на pass
+  2  убит              строка 7: «recipe = RECIPES[recipe_name]» заменено на pass
+  3  убит              строка 8: «if type(player_level) is not int or player_level < 1:» заменено на pass
+  4  убит              строка 10: «if player_level < recipe['level']:» заменено на pass
+  5  убит              строка 12: «if len(inventory) >= CAPACITY:» заменено на pass
+  6  убит              строка 14: «ingredients = []» заменено на pass
+  7  убит              строка 15: «for name, need in recipe['ingredients'].items():» заменено на pass
+  8  убит              строка 27: «quality = ingredients[0]['quality']» заменено на pass
+  9  убит              строка 28: «for item in ingredients:» заменено на pass
+ 10  убит              строка 31: «if random.random() < recipe['fail_chance']:» заменено на pass
+ 11  убит              строка 33: «result = {'name': recipe_name, 'quality': quality}» заменено на pass
+ 12  убит              строка 34: «used = ingredients.copy()» заменено на pass
+ 13  убит              строка 35: «unused_items = []» заменено на pass
+ 14  убит              строка 36: «for item in inventory:» заменено на pass
+ 15  убит              строка 43: «inventory[:] = unused_items» заменено на pass
+ 16  убит              строка 44: «inventory.append(result)» заменено на pass
+ 17  убит              строка 45: «return result» заменено на pass
+ 18  убит              строка 5: переставлены «if recipe_name not in RECIPES:» и «recipe = RECIPES[recipe_name]»
+ 19  ВЫЖИЛ             строка 7: переставлены «recipe = RECIPES[recipe_name]» и «if type(player_level) is not int or player_level < 1:»
+ 20  убит              строка 8: переставлены «if type(player_level) is not int or player_level < 1:» и «if player_level < recipe['level']:»
+ 21  убит              строка 10: переставлены «if player_level < recipe['level']:» и «if len(inventory) >= CAPACITY:»
+ 22  ВЫЖИЛ             строка 12: переставлены «if len(inventory) >= CAPACITY:» и «ingredients = []»
+ 23  убит              строка 14: переставлены «ingredients = []» и «for name, need in recipe['ingredients'].items():»
+ 24  убит              строка 15: переставлены «for name, need in recipe['ingredients'].items():» и «quality = ingredients[0]['quality']»
+ 25  убит              строка 27: переставлены «quality = ingredients[0]['quality']» и «for item in ingredients:»
+ 26  ВЫЖИЛ             строка 28: переставлены «for item in ingredients:» и «if random.random() < recipe['fail_chance']:»
+ 27  ВЫЖИЛ             строка 31: переставлены «if random.random() < recipe['fail_chance']:» и «result = {'name': recipe_name, 'quality': quality}»
+ 28  ВЫЖИЛ             строка 33: переставлены «result = {'name': recipe_name, 'quality': quality}» и «used = ingredients.copy()»
+ 29  ВЫЖИЛ             строка 34: переставлены «used = ingredients.copy()» и «unused_items = []»
+ 30  убит              строка 35: переставлены «unused_items = []» и «for item in inventory:»
+ 31  убит              строка 36: переставлены «for item in inventory:» и «inventory[:] = unused_items»
+ 32  убит              строка 43: переставлены «inventory[:] = unused_items» и «inventory.append(result)»
+ 33  убит              строка 44: переставлены «inventory.append(result)» и «return result»
+ 34  убит              строка 6: «raise ValueError('Такого рецепта нет')» заменено на pass
+ 35  убит              строка 9: «raise ValueError('Некорректный уровень игрока')» заменено на pass
+ 36  убит              строка 11: «raise ValueError('Слишком маленький уровень для рецепта')» заменено на pass
+ 37  убит              строка 13: «raise ValueError('Инвентарень полон')» заменено на pass
+ 38  убит              строка 16: «candidats = []» заменено на pass
+ 39  убит              строка 17: «count = 0» заменено на pass
+ 40  убит              строка 18: «for item in inventory:» заменено на pass
+ 41  убит              строка 22: «if count < need:» заменено на pass
+ 42  убит              строка 24: «candidats.sort(key=lambda item: item['quality'], reverse=True)» заменено на pass
+ 43  убит              строка 25: «select = candidats[:need]» заменено на pass
+ 44  убит              строка 26: «ingredients.extend(select)» заменено на pass
+ 45  ВЫЖИЛ             строка 16: переставлены «candidats = []» и «count = 0»
+ 46  убит              строка 17: переставлены «count = 0» и «for item in inventory:»
+ 47  убит              строка 18: переставлены «for item in inventory:» и «if count < need:»
+ 48  ВЫЖИЛ             строка 22: переставлены «if count < need:» и «candidats.sort(key=lambda item: item['quality'], reverse=True)»
+ 49  убит              строка 24: переставлены «candidats.sort(key=lambda item: item['quality'], reverse=True)» и «select = candidats[:need]»
+ 50  убит              строка 25: переставлены «select = candidats[:need]» и «ingredients.extend(select)»
+ 51  убит              строка 29: «if item['quality'] < quality:» заменено на pass
+ 52  убит              строка 32: «return None» заменено на pass
+ 53  убит              строка 37: «for selected in used:» заменено на pass
+ 54  убит              строка 8: if type(player_level) is not int or player_level < 1:  ->  if type(player_level) is not int and player_level < 1:
+ 55  убит              строка 10: if player_level < recipe['level']:  ->  if player_level <= recipe['level']:
+ 56  убит              строка 12: if len(inventory) >= CAPACITY:  ->  if len(inventory) > CAPACITY:
+ 57  убит              строка 19: «if item['name'] == name and (not item.get('equipped', False)):» заменено на pass
+ 58  убит              строка 23: «raise ValueError('Не хватает ингридиентов')» заменено на pass
+ 59  убит              строка 30: «quality = item['quality']» заменено на pass
+ 60  убит              строка 31: if random.random() < recipe['fail_chance']:  ->  if random.random() <= recipe['fail_chance']:
+ 61  убит              строка 38: «if item is selected:» заменено на pass
+ 62  убит              строка 42: «unused_items.append(item)» заменено на pass
+ 63  убит              строка 8: if type(player_level) is not int or player_level < 1:  ->  if type(player_level) is not int or player_level <= 1:
+ 64  убит              строка 20: «count += 1» заменено на pass
+ 65  убит              строка 21: «candidats.append(item)» заменено на pass
+ 66  ВЫЖИЛ             строка 20: переставлены «count += 1» и «candidats.append(item)»
+ 67  убит              строка 22: if count < need:  ->  if count <= need:
+ 68  ВЫЖИЛ             строка 29: if item['quality'] < quality:  ->  if item['quality'] <= quality:
+ 69  убит              строка 39: «used.remove(selected)» заменено на pass
+ 70  убит              строка 40: «break» заменено на pass
+ 71  убит              строка 39: переставлены «used.remove(selected)» и «break»
+ 72  убит              строка 19: if item['name'] == name and (not item.get('equipped', False)):  ->  if item['name'] == name or not item.get('equipped', False):
+ 73  убит              строка 19: if item['name'] == name and (not item.get('equipped', False)):  ->  if item['name'] != name and (not item.get('equipped', False)):
+
+выжило мутантов: 10
