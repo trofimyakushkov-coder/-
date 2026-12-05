@@ -104,7 +104,6 @@ void freeList(Collection *list, FreeFn freeItem) {
     free(list);
 }
 
-// Один найденный сосед
 struct Neighbor {
     double distance;
     int classId;
