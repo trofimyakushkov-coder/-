@@ -258,3 +258,33 @@ def test_games_are_independent(impl: Any) -> None:
     game1.execute("p", "unknown")
     assert len(game1.view()["log"]) == 1
     assert game2.view()["log"] == []
+
+def test_party_members_claim_rewards_independently(impl: Any) -> None:
+    players = {
+        "p1": {
+            "name": "Лина", "energy": 10, "ore": 0,
+            "gold": 0, "role": "player",
+        },
+        "p2": {
+            "name": "Марк", "energy": 10, "ore": 0,
+            "gold": 0, "role": "player",
+        },
+    }
+    game = make_game(
+        impl,
+        players=players,
+        quests={"q": {"target": 1, "cost": 1, "reward": 50}},
+    )
+    for player in players:
+        assert game.execute(player, "accept", quest="q")
+    assert game.execute("p1", "party", party="party1", members=["p1", "p2"], quest="q")
+    assert game.execute("p1", "march", party="party1")
+    assert game.execute("p1", "claim", quest="q")
+    state = game.view()
+    assert state["players"]["p1"]["gold"] == 50
+    assert state["players"]["p2"]["gold"] == 0
+    assert game.execute("p2", "claim", quest="q")
+    state = game.view()
+    assert state["players"]["p1"]["gold"] == 50
+    assert state["players"]["p2"]["gold"] == 50
+    assert not game.execute("p1", "claim", quest="q")
